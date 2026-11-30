@@ -39,6 +39,29 @@ const gifts = [
       window.Telegram.WebApp.expand(); // Разворачиваем окно на весь экран телефона
     }
   </script>
+  
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+
+    function buyGift(itemName, starsPrice) {
+      // Шаг 1: Тактильный отклик смартфона
+      tg.HapticFeedback.impactOccurred('medium');
+
+      // Шаг 2: Сборка полезной нагрузки
+      const payload = {
+
+        item: itemName,
+        cost: starsPrice,
+        stars: starsPrice,
+        timestamp: new Date().toISOString()
+      };
+      // Шаг 3: Передача данных в бота
+      tg.sendData(JSON.stringify(payload));
+
+    }
+  </script>
+
   <div class="vault-container">
     <div class="status-badge">
       <span class="pulse-dot"></span> ТЕНЕВОЙ ШЛЮЗ АКТИВИРОВАН
